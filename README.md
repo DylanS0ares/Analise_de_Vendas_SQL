@@ -1,27 +1,39 @@
-# 📊 Análise de Vendas com SQL no Jupyter
+# Análise de Vendas com SQL
 
-![Python](https://img.shields.io/badge/Python-3.12-blue.svg)
-![SQLite](https://img.shields.io/badge/SQLite-3.47-green.svg)
-![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-orange.svg)
-![License](https://img.shields.io/badge/License-MIT-yellow.svg)
+Análise de vendas com SQL: consultas, agregações e insights para decisão.
 
----
+## Objetivo
 
-## 📋 Sobre o Projeto
+Demonstrar, em um notebook Jupyter, como usar SQL sobre um banco SQLite para responder perguntas sobre vendas: quais categorias faturam mais, quais clientes mais compram, como as vendas se distribuem e como classificar vendas por valor.
 
-Este projeto consiste em um **notebook Jupyter** que realiza uma análise completa de dados de vendas utilizando **SQLite** e **Python**.
+## Dados
 
-O objetivo é demonstrar o uso de consultas SQL para extrair insights de um banco de dados relacional.
+O próprio notebook (`notebooks/analise_vendas.ipynb`) cria o banco `dados/vendas.db` e insere dados de exemplo em duas tabelas:
 
----
+- `vendas`: `id`, `data`, `produto`, `categoria`, `quantidade`, `preco_unitario` e `cliente_id`.
+- `clientes`: `id`, `nome`, `email` e `cidade`.
 
-## 🎯 Principais Funcionalidades
+Os registros de exemplo incluem produtos como Notebook, Mouse, Teclado, Monitor, Cadeira Gamer, Impressora, Headset, Webcam, HD Externo e Placa de Vídeo, nas categorias Eletrônicos, Periféricos, Móveis e Armazenamento.
 
-* ✅ Criação automática do banco de dados
-* ✅ Inserção de dados de exemplo
-* ✅ Consultas SQL com filtros e agregações
-* ✅ Análise de faturamento por categoria
-* ✅ Análise de comportamento dos clientes
-* ✅ Classificação de vendas (Alta/Média/Baixa)
-* ✅ JOIN entre tabelas relacionadas
-* ✅ Estatísticas avançadas
+## Método e ferramentas
+
+- Python com `sqlite3` para conectar ao banco e `pandas` (`read_sql_query`) para exibir os resultados.
+- Consultas SQL com filtros (`WHERE`), agregações (`COUNT`, `SUM`, `AVG`, `MIN`, `MAX`), agrupamentos (`GROUP BY`), ordenação (`ORDER BY`), `JOIN` entre `vendas` e `clientes`, `CASE` para classificar vendas em Alta, Média ou Baixa e subqueries.
+- Análises incluídas: vendas acima de um valor, faturamento por categoria, clientes que mais compram, vendas por cidade, estatísticas de preço e vendas acima da média.
+
+## Estrutura
+
+```text
+Analise_de_Vendas_SQL/
+├── dados/
+│   └── vendas.db
+├── notebooks/
+│   └── analise_vendas.ipynb
+└── README.md
+```
+
+## Como executar
+
+1. Clone o repositório.
+2. Instale as dependências usadas no notebook: `pip install pandas jupyter`.
+3. Abra `notebooks/analise_vendas.ipynb` no Jupyter e execute as células em ordem. A primeira célula cria/atualiza `dados/vendas.db` e insere os dados de exemplo.
